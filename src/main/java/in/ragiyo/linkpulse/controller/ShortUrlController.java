@@ -26,7 +26,7 @@ public class ShortUrlController {
     public ResponseEntity<ShortUrl> createUrl(
             @Valid @RequestBody CreateUrlRequest request) {
 
-        ShortUrl savedUrl = service.createUrl(request);
+        ShortUrl savedUrl = service.createUrl(request.getOriginalUrl());
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)
